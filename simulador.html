@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG CELL | Simulador de Crédito</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(180deg, #000, #111);
+    color: #fff;
+    margin: 0;
+}
+
+.header {
+    text-align: center;
+    padding: 20px;
+}
+
+.logo {
+    width: 160px;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+.container {
+    padding: 20px;
+}
+
+.box {
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #222;
+    color: #fff;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-calc {
+    background: gold;
+    color: black;
+}
+
+.btn-whats {
+    background: #25D366;
+    color: white;
+}
+
+.result {
+    margin-top: 15px;
+    background: #000;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="logo.png" class="logo">
+    <p>AG CELL • Soluções em Crédito</p>
+</div>
+
+<div class="container">
+
+<div class="box">
+    <label>Bandeira do cartão</label>
+    <select id="bandeira">
+        <option value="visa">Visa / Master</option>
+        <option value="elo">Elo</option>
+    </select>
+
+    <label>Parcelas</label>
+    <select id="parcelas">
+        <option value="1">À vista</option>
+        <option value="2">2x</option>
+        <option value="3">3x</option>
+        <option value="4">4x</option>
+        <option value="5">5x</option>
+        <option value="6">6x</option>
+        <option value="7">7x</option>
+        <option value="8">8x</option>
+        <option value="9">9x</option>
+        <option value="10">10x</option>
+        <option value="11">11x</option>
+        <option value="12">12x</option>
+        <option value="13">13x</option>
+        <option value="14">14x</option>
+        <option value="15">15x</option>
+        <option value="16">16x</option>
+        <option value="17">17x</option>
+        <option value="18">18x</option>
+    </select>
+
+    <input type="number" id="valor" placeholder="Valor (R$)">
+
+    <button class="btn-calc" onclick="calcular()">Calcular</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<a id="whats" href="#" target="_blank">
+    <button class="btn-whats">💬 Falar no WhatsApp</button>
+</a>
+
+</div>
+
+<script>
+function calcular() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let parcelas = parseInt(document.getElementById("parcelas").value);
+    let bandeira = document.getElementById("bandeira").value;
+
+    let taxasVisa = {
+        1: 0.10, 2: 0.16, 3: 0.18, 4: 0.19,
+        5: 0.21, 6: 0.21, 7: 0.22, 8: 0.22,
+        9: 0.22, 10: 0.24, 11: 0.24, 12: 0.25,
+        13: 0.33, 14: 0.33, 15: 0.33, 16: 0.33, 17: 0.33, 18: 0.33
+    };
+
+    let taxasElo = {
+        1: 0.12, 2: 0.18, 3: 0.20, 4: 0.21,
+        5: 0.23, 6: 0.23, 7: 0.24, 8: 0.24,
+        9: 0.24, 10: 0.26, 11: 0.26, 12: 0.27,
+        13: 0.35, 14: 0.35, 15: 0.35, 16: 0.35, 17: 0.35, 18: 0.35
+    };
+
+    let taxa = bandeira === "visa" ? taxasVisa[parcelas] : taxasElo[parcelas];
+
+    let total = valor * (1 + taxa);
+    let parcela = total / parcelas;
+    let liquido = valor - (valor * taxa);
+
+    document.getElementById("resultado").innerHTML =
+        `💰 Valor digitado: R$ ${valor.toFixed(2)} <br>
+         📉 Taxa aplicada: ${(taxa * 100)}% <br><br>
+         
+         💵 Você recebe: <strong>R$ ${liquido.toFixed(2)}</strong> <br><br>
+         
+         💳 Forma de pagamento:<br>
+         📅 ${parcelas == 1 ? "À vista" : parcelas + "x"} de R$ ${parcela.toFixed(2)} <br>
+         💰 Total pago: R$ ${total.toFixed(2)}`;
+
+    let msg = `Olá! Simulei R$ ${valor} em ${parcelas}x (${bandeira}) na AG CELL e quero contratar.`;
+    document.getElementById("whats").href =
+        "https://wa.me/5533998681742?text=" + encodeURIComponent(msg);
+}
+</script>
+
+</body>
+</html>
